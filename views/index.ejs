@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <%- include('partials/head.ejs') %>
+    <body class="d-flex flex-column min-vh-100">
+        <%- include('partials/header.ejs') %>
+        <main class="flex-grow-1">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <div class="card shadow-sm">
+                            <div class="card-header">
+                                Search by
+                            </div>
+                            <div class="card-body">
+                                <form action="/searchByKeyword">
+                                    <label for="keyword" class="form-label">Keyword:</label>
+                                    <input type="text" name="keyword" id="keyword" class="form-control">
+                                    <button class="btn btn-primary">Search</button>
+                                </form>
+                                <hr>
+                                <form action="/searchByAuthor">
+                                    <label for="authorId" class="form-label">Author:</label>
+                                    <select name="authorId" id="authorId" class="form-select">
+                                        <% for (author of authors) { %>
+                                            <option value="<%= author.authorId %>">
+                                                <%= author.firstName %> <%= author.lastName %>
+                                            </option>
+                                        <% } %>
+                                    </select>
+                                    <button class="btn btn-primary">Search</button>
+                                </form>
+                                <hr>
+                                <form action="/searchByCategory">
+                                    <label for="category" class="form-label">Category:</label>
+                                    <select name="category" id="category" class="form-select">
+                                        <% for (category of categories) { %>
+                                            <option value="<%= category.category %>">
+                                                <%= category.category %>
+                                            </option>
+                                        <% } %>
+                                    </select>
+                                    <button class="btn btn-primary">Search</button>
+                                </form>
+                                <hr>
+                                <form action="/searchByLikes">
+                                    <label for="minLikes" class="form-label">Min. Likes:</label>
+                                    <input type="number" name="minLikes" id="minLikes" class="form-control" min="0">
+                                    <label for="maxLikes" class="form-label">Max. Likes:</label>
+                                    <input type="number" name="maxLikes" id="maxLikes" class="form-control" min="0">
+                                    <button class="btn btn-primary">Search</button>
+                                </form>
+                                <% if (typeof error !== "undefined") { %>
+                                    <div class="alert alert-danger"><%= error %></div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <%- include('partials/footer.ejs') %>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/script.js"></script>
+    </body>
+</html>

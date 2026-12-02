@@ -1,0 +1,32 @@
+main {
+    background-color: #f0f4fa;
+}
+
+#logo {
+    width: 300px;
+}
+
+.card {
+    margin: 20px 0;
+}
+
+.btn {
+    margin-top: 10px;
+}
+
+.undecorated-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+
+.list-label {
+    font-weight: bold;
+}
+
+#authorInfo {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}

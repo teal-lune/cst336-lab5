@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <%- include('partials/head.ejs') %>
+    <body class="d-flex flex-column min-vh-100">
+        <%- include('partials/header.ejs') %>
+        <main class="flex-grow-1">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        <% for (i of quotes) { %>
+                            <div class="card border-0 border-start border-4 border-primary shadow-sm">
+                                <div class="card-body">
+                                    <p><%= i.quote %></p>
+                                    <p>
+                                        <em>
+                                            <a href="#" id="<%= i.authorId %>" class="author-link">
+                                               - <%= i.firstName %> <%= i.lastName %>
+                                            </a>
+                                        </em>
+                                    </p>
+                                </div>
+                            </div>
+                        <% } %>
+                        <!-- Modal -->
+                        <div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel" aria-hidden="true">
+                          <div class="modal-dialog">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h5 class="modal-title" id="authorModalLabel">Author Information</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body">
+                                <div id="authorInfo"></div>
+                              </div>
+                              <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <%- include('partials/footer.ejs') %>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/script.js"></script>
+    </body>
+</html>
